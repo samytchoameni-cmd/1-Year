@@ -4,48 +4,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You got a gift!</title>
 <style>
-body{font-family:sans-serif;text-align:center;padding-top:80px}
-button{font-size:70px;background:none;border:none}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:sans-serif;
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:linear-gradient(#0b3d2e,#14532d,#7f1d1d);
+color:white;
+overflow:hidden;
+text-align:center;
+}
+.snow{position:fixed;top:0;left:0;width:100%;font-size:28px;letter-spacing:18px;opacity:.9}
+.lights{position:fixed;top:45px;left:0;width:100%;font-size:24px;letter-spacing:10px}
+.tree{font-size:55px;margin-bottom:10px}
+p{font-size:24px;font-weight:bold;text-shadow:0 2px 8px black}
+button{font-size:110px;background:none;border:none;cursor:pointer;animation:bounce 1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+#text{font-size:20px;margin-top:10px}
+.bottom{position:fixed;bottom:15px;width:100%;font-size:32px;letter-spacing:14px}
 </style>
 </head>
 <body>
+<div class="snow">❄️ ❄️ ❄️ ❄️ ❄️ ❄️</div>
+<div class="lights">🔴 🟡 🟢 🔵 🔴 🟡 🟢</div>
+
+<div class="tree">🎄</div>
 <p>Someone sent you a gift!</p>
 <button id="gift">🎁</button>
 <p id="text">Tap to open</p>
 
+<div class="bottom">🎅 ⛄ 🦌 🎄 ⭐</div>
+
+<audio id="sound" src="sound.mp3"></audio>
 <script>
-function jrrt(){
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  const lfo = ctx.createOscillator();
-  const lfoGain = ctx.createGain();
-
-  osc.type = 'sawtooth';
-  osc.frequency.setValueAtTime(160, ctx.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(45, ctx.currentTime + 1.2);
-
-  lfo.frequency.value = 28;
-  lfoGain.gain.value = 0.5;
-  lfo.connect(lfoGain);
-  lfoGain.connect(gain.gain);
-
-  gain.gain.setValueAtTime(0.9, ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.3);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-
-  osc.start();
-  lfo.start();
-  osc.stop(ctx.currentTime + 1.3);
-  lfo.stop(ctx.currentTime + 1.3);
-}
-
-document.getElementById('gift').onclick = () => {
-  jrrt();
-  document.getElementById('gift').textContent = '💨';
-  document.getElementById('text').textContent = 'jrrt';
+document.getElementById('gift').onclick=()=>{
+const s=document.getElementById('sound');
+s.currentTime=0;
+s.play();
+document.getElementById('gift').textContent='💨';
+document.getElementById('text').textContent='a loud ripper';
 };
 </script>
 </body>
